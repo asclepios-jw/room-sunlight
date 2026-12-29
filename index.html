@@ -13,12 +13,13 @@
 </header>
 <main>
   <section id="view">
-    <div id="frame"><svg id="scene" role="img" aria-labelledby="now"></svg></div>
+    <div id="frame"><svg id="scene" role="img" aria-labelledby="now spot"></svg></div>
     <div id="clock">
       <button id="play" type="button" aria-pressed="false">하루 보기</button>
       <label for="time"><b id="now"></b></label>
       <input id="time" type="range" min="240" max="1200" step="5">
     </div>
+    <div id="spotBar"><button id="heat" type="button" aria-pressed="false">자리마다 드는 시간</button><p id="spot" role="status"></p></div>
     <div id="dates">
       <label for="date">날짜 <b id="day"></b></label>
       <input id="date" type="range" min="1" max="365" step="1">
@@ -32,6 +33,12 @@
       <label class="wide" for="face">정확한 각도 <output id="faceOut" for="face"></output></label>
       <input id="face" type="range" min="0" max="359" step="1">
       <p class="hint">휴대전화 나침반은 진북 기준으로 맞춰 재십시오. 자북 기준이면 한국에서는 8도쯤 어긋납니다.</p>
+      <details id="fit"><summary>빛 자국을 재어 각도 찾기</summary>
+        <p>해가 드는 날, 바닥에 생긴 빛 자국에서 창에 가장 가까운 두 모서리 가운데 왼쪽 것을 재십시오. 앞 건물이 가리지 않는 때여야 합니다. 줄자로 5cm, 시계로 2분쯤 틀리면 각도는 보통 2도, 크게는 9도쯤 틀립니다.</p>
+        <button id="nowBtn" type="button">날짜와 시각을 지금으로</button>
+        <div class="grid"><label for="mx">왼쪽 벽에서 (m)<input id="mx" type="number" min="0" max="12" step="0.01" inputmode="decimal"></label><label for="my">창 벽에서 (m)<input id="my" type="number" min="0" max="15" step="0.01" inputmode="decimal"></label></div>
+        <button id="find" type="button">각도 찾기</button><p id="found" role="status"></p>
+      </details>
     </fieldset>
     <fieldset><legend>지역과 층</legend><div class="grid">
       <label for="city">지역<select id="city"></select></label>
@@ -47,6 +54,10 @@
       </div>
       <p class="hint" id="bhint">창 정면이 0입니다. 왼쪽으로 치우쳤으면 빼기(-)로 적습니다.</p>
     </fieldset>
+    <fieldset><legend>창 위 발코니나 처마 (m)</legend><div class="grid">
+      <label for="eout">바깥으로 나온 길이<input id="eout" type="number" min="0" max="5" step="0.1" inputmode="decimal"></label>
+      <label for="eup">창 위에서 처마까지<input id="eup" type="number" min="0" max="3" step="0.1" inputmode="decimal"></label>
+    </div><p class="hint">윗집 발코니가 우리 창 위로 나와 있으면 그 길이를 적습니다. 없으면 0입니다.</p></fieldset>
     <fieldset><legend>방과 창문 크기 (m)</legend><div class="grid">
       <label for="w">방 너비<input id="w" type="number" min="1.5" max="12" step="0.1" inputmode="decimal"></label>
       <label for="d">방 깊이<input id="d" type="number" min="1.5" max="15" step="0.1" inputmode="decimal"></label>
@@ -55,6 +66,11 @@
       <label for="sill">바닥에서 창 아래<input id="sill" type="number" min="0" max="3" step="0.1" inputmode="decimal"></label>
       <label for="top">바닥에서 창 위<input id="top" type="number" min="0.3" max="4" step="0.1" inputmode="decimal"></label>
     </div></fieldset>
+    <fieldset><legend>옆벽의 둘째 창 (m)</legend><div class="grid">
+      <label for="side2">어느 쪽 벽<select id="side2"><option value="">없음</option><option value="left">왼쪽 벽</option><option value="right">오른쪽 벽</option></select></label>
+      <label for="w2" class="two">창 너비<input id="w2" type="number" min="0.3" max="15" step="0.1" inputmode="decimal"></label>
+      <label for="at2" class="two">창 벽에서 창까지<input id="at2" type="number" min="0" max="14" step="0.1" inputmode="decimal"></label>
+    </div><p class="hint two">방 안에서 큰 창을 볼 때의 왼쪽, 오른쪽입니다. 높이는 큰 창과 같고 앞을 가리는 것이 없다고 봅니다.</p></fieldset>
     <button id="reset" type="button">예시 방으로 되돌리기</button>
 </form>
   <section id="seasons"><h2>계절마다 이만큼 듭니다</h2><div id="rows"></div></section>
@@ -66,11 +82,11 @@
 </section>
 <footer>
   <h2>어떻게 계산하나요</h2>
-  <p>해의 위치는 미국 해양대기청(NOAA)의 계산식으로 구합니다. 천문 계산 도구 Skyfield와 견주어 0.02도 안에서 맞았습니다. 실제 방에서 재어 맞춰 본 적은 없습니다.</p>
+  <p>해의 위치는 미국 해양대기청(NOAA)의 계산식으로 구합니다. 천문 계산 도구 Skyfield와 견주어 0.02도 안에서 맞았습니다. 실제 방에서 재어 맞춰 본 적은 없습니다. 댁에서 맞춰 보시려면 "빛 자국을 재어 각도 찾기"를 쓰십시오.</p>
   <ul>
     <li>늘 맑다고 치고 직사광선만 셉니다. 흐린 날과 하늘에서 퍼져 오는 밝기는 넣지 않았습니다.</li>
     <li>한 층은 2.8m, 벽 두께는 20cm로 칩니다. 창 넓이의 3%보다 적게 드는 빛은 세지 않습니다.</li>
-    <li>앞 건물은 창과 나란한 상자 하나이고, 우리 건물과 같은 높이의 땅에 서 있다고 봅니다. 산, 나무, 발코니, 창틀의 그림자는 빠져 있습니다.</li>
+    <li>앞 건물은 창과 나란한 상자 하나이고, 우리 건물과 같은 높이의 땅에 서 있다고 봅니다. 처마는 얇은 판이고 창 양옆으로 30cm 더 나온 것으로 칩니다. 산, 나무, 창 옆의 벽, 창틀의 그림자는 빠져 있습니다.</li>
   </ul>
   <p>적은 값은 이 브라우저에만 저장되고 밖으로 나가지 않습니다.</p>
 </footer>
