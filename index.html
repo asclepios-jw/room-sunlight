@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>우리 방 햇빛 시간표</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>우리 방 햇빛 시간표</h1>
+  <p id="say" aria-live="polite"></p>
+</header>
+<main>
+  <section id="view">
+    <div id="frame"><svg id="scene" role="img" aria-labelledby="now"></svg></div>
+    <div id="clock">
+      <button id="play" type="button" aria-pressed="false">하루 보기</button>
+      <label for="time"><b id="now"></b></label>
+      <input id="time" type="range" min="240" max="1200" step="5">
+    </div>
+    <div id="dates">
+      <label for="date">날짜 <b id="day"></b></label>
+      <input id="date" type="range" min="1" max="365" step="1">
+      <div id="jump" role="group" aria-label="날짜 바로 가기"></div>
+    </div>
+  </section>
+  <form id="form" aria-label="방과 창문">
+    <fieldset>
+      <legend>창문이 보는 쪽</legend>
+      <div id="dirs" role="group" aria-label="방향"></div>
+      <label class="wide" for="face">정확한 각도 <output id="faceOut" for="face"></output></label>
+      <input id="face" type="range" min="0" max="359" step="1">
+      <p class="hint">휴대전화 나침반은 진북 기준으로 맞춰 재십시오. 자북 기준이면 한국에서는 8도쯤 어긋납니다.</p>
+    </fieldset>
+    <fieldset><legend>지역과 층</legend><div class="grid">
+      <label for="city">지역<select id="city"></select></label>
+      <label for="floor">우리 집 층수<input id="floor" type="number" min="1" max="80" step="1" inputmode="numeric"></label>
+    </div></fieldset>
+    <fieldset><legend>앞 건물</legend>
+      <label class="check" for="hasBlock"><input id="hasBlock" type="checkbox"> 창 앞을 가리는 건물이 있음</label>
+      <div class="grid" id="blockBox">
+      <label for="bdist">거리 (m)<input id="bdist" type="number" min="1" max="300" step="1" inputmode="decimal"></label>
+      <label for="bfloors">건물 층수<input id="bfloors" type="number" min="1" max="80" step="1" inputmode="numeric"></label>
+      <label for="bw">건물 너비 (m)<input id="bw" type="number" min="1" max="300" step="1" inputmode="decimal"></label>
+      <label for="bshift">오른쪽으로 (m)<input id="bshift" type="number" min="-200" max="200" step="1"></label>
+      </div>
+      <p class="hint" id="bhint">창 정면이 0입니다. 왼쪽으로 치우쳤으면 빼기(-)로 적습니다.</p>
+    </fieldset>
+    <fieldset><legend>방과 창문 크기 (m)</legend><div class="grid">
+      <label for="w">방 너비<input id="w" type="number" min="1.5" max="12" step="0.1" inputmode="decimal"></label>
+      <label for="d">방 깊이<input id="d" type="number" min="1.5" max="15" step="0.1" inputmode="decimal"></label>
+      <label for="ww">창 너비<input id="ww" type="number" min="0.3" max="12" step="0.1" inputmode="decimal"></label>
+      <label for="wx">왼쪽 벽에서 창까지<input id="wx" type="number" min="0" max="11" step="0.1" inputmode="decimal"></label>
+      <label for="sill">바닥에서 창 아래<input id="sill" type="number" min="0" max="3" step="0.1" inputmode="decimal"></label>
+      <label for="top">바닥에서 창 위<input id="top" type="number" min="0.3" max="4" step="0.1" inputmode="decimal"></label>
+    </div></fieldset>
+    <button id="reset" type="button">예시 방으로 되돌리기</button>
+</form>
+  <section id="seasons"><h2>계절마다 이만큼 듭니다</h2><div id="rows"></div></section>
+</main>
+<section id="year">
+  <h2 id="yearSay"></h2>
+  <p>가로는 1월부터 12월, 세로는 아침부터 저녁입니다. 노란 곳이 해가 드는 때이고, 진할수록 방 안쪽까지 들어옵니다. 누르면 그때로 갑니다.</p>
+  <div id="mapBox"><canvas id="map" role="img" aria-label="한 해 동안 해가 드는 시간대"></canvas><div id="hours" aria-hidden="true"></div><div id="months" aria-hidden="true"></div><i id="pin"></i></div>
+</section>
+<footer>
+  <h2>어떻게 계산하나요</h2>
+  <p>해의 위치는 미국 해양대기청(NOAA)의 계산식으로 구합니다. 천문 계산 도구 Skyfield와 견주어 0.02도 안에서 맞았습니다. 실제 방에서 재어 맞춰 본 적은 없습니다.</p>
+  <ul>
+    <li>늘 맑다고 치고 직사광선만 셉니다. 흐린 날과 하늘에서 퍼져 오는 밝기는 넣지 않았습니다.</li>
+    <li>한 층은 2.8m, 벽 두께는 20cm로 칩니다. 창 넓이의 3%보다 적게 드는 빛은 세지 않습니다.</li>
+    <li>앞 건물은 창과 나란한 상자 하나이고, 우리 건물과 같은 높이의 땅에 서 있다고 봅니다. 산, 나무, 발코니, 창틀의 그림자는 빠져 있습니다.</li>
+  </ul>
+  <p>적은 값은 이 브라우저에만 저장되고 밖으로 나가지 않습니다.</p>
+</footer>
+<script src="sun.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
