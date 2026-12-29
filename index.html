@@ -54,10 +54,6 @@
       </div>
       <p class="hint" id="bhint">창 정면이 0입니다. 왼쪽으로 치우쳤으면 빼기(-)로 적습니다.</p>
     </fieldset>
-    <fieldset><legend>창 위 발코니나 처마 (m)</legend><div class="grid">
-      <label for="eout">바깥으로 나온 길이<input id="eout" type="number" min="0" max="5" step="0.1" inputmode="decimal"></label>
-      <label for="eup">창 위에서 처마까지<input id="eup" type="number" min="0" max="3" step="0.1" inputmode="decimal"></label>
-    </div><p class="hint">윗집 발코니가 우리 창 위로 나와 있으면 그 길이를 적습니다. 없으면 0입니다.</p></fieldset>
     <fieldset><legend>방과 창문 크기 (m)</legend><div class="grid">
       <label for="w">방 너비<input id="w" type="number" min="1.5" max="12" step="0.1" inputmode="decimal"></label>
       <label for="d">방 깊이<input id="d" type="number" min="1.5" max="15" step="0.1" inputmode="decimal"></label>
@@ -66,11 +62,17 @@
       <label for="sill">바닥에서 창 아래<input id="sill" type="number" min="0" max="3" step="0.1" inputmode="decimal"></label>
       <label for="top">바닥에서 창 위<input id="top" type="number" min="0.3" max="4" step="0.1" inputmode="decimal"></label>
     </div></fieldset>
+    <details id="more"><summary>발코니와 옆벽 창 더하기</summary>
+    <fieldset><legend>창 위 발코니나 처마 (m)</legend><div class="grid">
+      <label for="eout">바깥으로 나온 길이<input id="eout" type="number" min="0" max="5" step="0.1" inputmode="decimal"></label>
+      <label for="eup">창 위에서 처마까지<input id="eup" type="number" min="0" max="3" step="0.1" inputmode="decimal"></label>
+    </div><p class="hint">윗집 발코니가 우리 창 위로 나와 있으면 그 길이를 적습니다. 없으면 0입니다.</p></fieldset>
     <fieldset><legend>옆벽의 둘째 창 (m)</legend><div class="grid">
       <label for="side2">어느 쪽 벽<select id="side2"><option value="">없음</option><option value="left">왼쪽 벽</option><option value="right">오른쪽 벽</option></select></label>
       <label for="w2" class="two">창 너비<input id="w2" type="number" min="0.3" max="15" step="0.1" inputmode="decimal"></label>
       <label for="at2" class="two">창 벽에서 창까지<input id="at2" type="number" min="0" max="14" step="0.1" inputmode="decimal"></label>
     </div><p class="hint two">방 안에서 큰 창을 볼 때의 왼쪽, 오른쪽입니다. 높이는 큰 창과 같고 앞을 가리는 것이 없다고 봅니다.</p></fieldset>
+    </details>
     <button id="reset" type="button">예시 방으로 되돌리기</button>
 </form>
   <section id="seasons"><h2>계절마다 이만큼 듭니다</h2><div id="rows"></div></section>

@@ -102,7 +102,7 @@
   }
   const keepHomes = () => { try { localStorage.setItem(HK, JSON.stringify(homes)); } catch { } compare(); };
   $('saveHome').onclick = () => { if (homes.length >= 6) return $('homesHint').textContent = '여섯 집까지 담을 수 있습니다. 하나를 빼고 담아 주십시오.'; homes.push({ name: $('homeName').value.trim() || `${homes.length + 1}번 집`, v: only() }); $('homeName').value = ''; keepHomes(); };
-  $('homeList').onclick = e => { const { open: o, drop: d } = e.target.dataset; if (d !== undefined) { homes.splice(+d, 1); keepHomes(); } if (o !== undefined) { v = { ...v, ...homes[+o].v }; form(); need(3); scrollTo({ top: 0 }); } };
+  $('homeList').onclick = e => { const { open: o, drop: d } = e.target.dataset; if (d !== undefined) { homes.splice(+d, 1); keepHomes(); } if (o !== undefined) { v = { ...v, ...homes[+o].v }; if (v.eout > 0 || v.side2) $('more').open = true; form(); need(3); scrollTo({ top: 0 }); } };
   function moment(r) {
     const s = sunAt(v.n, v.t), o = S.open(r, s), [m, d] = md(v.n); scene(r, s); pin();
     const why = s.alt <= 0 ? '해가 떠 있지 않습니다' : o.frac < S.MIN && S.lit(r, s) >= S.MIN ? '옆 창으로 들어옵니다' : !o.q ? '해가 창 뒤쪽에 있습니다' : o.frac >= S.MIN ? (reach(r, s) >= r.d - .01 ? '맞은편 벽까지 들어옵니다' : `안쪽 ${reach(r, s).toFixed(1)}m까지 들어옵니다`) : v.hasBlock && S.open({ ...r, block: null }, s).frac >= S.MIN ? '앞 건물에 가렸습니다' : v.eout > 0 && S.open({ ...r, eave: null }, s).frac >= S.MIN ? '창 위 처마에 가렸습니다' : '비스듬해서 들지 않습니다';
@@ -137,5 +137,6 @@
   $('scene').onkeydown = e => { const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!d) return; e.preventDefault(); v.sx = clamp(v.sx + d[0] / NX, .01, .99); v.sy = clamp(v.sy + d[1] / NY, .01, .99); need(1); };
   $('map').onclick = e => { const b = e.target.getBoundingClientRect(); stop(); v.n = clamp(Math.ceil((e.clientX - b.left) / b.width * 365), 1, 365); v.t = Math.round((T1 - (e.clientY - b.top) / b.height * (T1 - T0)) / 5) * 5; form(); need(2); };
   const ro = new ResizeObserver(() => { if (grid) need(3); }); ro.observe($('mapBox'));
+  if (v.eout > 0 || v.side2) $('more').open = true;
   fix(); if (first) { const a = spans(room(), v.n); if (a.length) { const [p, q] = a.sort((x, y) => y[1] - y[0] - x[1] + x[0])[0]; v.t = Math.round((p + q) / 10) * 5; } } form(); need(3); window.__v = () => ({ ...v });
 }
